@@ -275,7 +275,7 @@
 
             const container = document.getElementById('product-list-container');
             
-            fetch('http://localhost:5000/api/products')
+            fetch('https://capacafe-1.onrender.com')
             .then(res => res.json())
             .then(products => renderProducts(products.length ? products : dummyData))
             .catch(() => renderProducts(dummyData)); // Use dummy if API fails for local preview
