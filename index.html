@@ -275,7 +275,7 @@
 
             const container = document.getElementById('product-list-container');
             
-            fetch('https://capacafe-1.onrender.com')
+            fetch('https://capacafe-1.onrender.com/api/order')
             .then(res => res.json())
             .then(products => renderProducts(products.length ? products : dummyData))
             .catch(() => renderProducts(dummyData)); // Use dummy if API fails for local preview
@@ -396,7 +396,7 @@
             formData.append('items', JSON.stringify(cart));
             formData.append('screenshot', fileInput.files[0]);
 
-            fetch('http://localhost:5000/api/order', { method: 'POST', body: formData })
+            fetch('https://capacafe-1.onrender.com/api/order', { method: 'POST', body: formData })
             .then(res => res.json())
             .then(data => {
                 if(data.success) {
